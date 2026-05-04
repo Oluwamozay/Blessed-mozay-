@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMG — Digital & Professional Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #08090d;
+    --surface: #0f1117;
+    --surface2: #161820;
+    --accent: #00e5ff;
+    --accent2: #7c6dfa;
+    --gold: #f5c842;
+    --text: #eef0f7;
+    --muted: #6b7280;
+    --border: rgba(255,255,255,0.07);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ─── GLOW ORBS ─── */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    pointer-events: none;
+    z-index: 0;
+    animation: drift 12s ease-in-out infinite alternate;
+  }
+  .orb-1 { width: 600px; height: 600px; background: rgba(0,229,255,0.06); top: -200px; left: -100px; }
+  .orb-2 { width: 500px; height: 500px; background: rgba(124,109,250,0.07); bottom: -150px; right: -100px; animation-delay: -6s; }
+  .orb-3 { width: 300px; height: 300px; background: rgba(245,200,66,0.04); top: 50%; left: 50%; animation-delay: -3s; }
+
+  @keyframes drift {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(30px, 20px) scale(1.05); }
+  }
+
+  /* ─── WRAPPER ─── */
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ─── NAV / HEADER ─── */
+  header {
+    position: relative;
+    z-index: 10;
+    padding: 36px 0 0;
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .logo-block {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .logo-emblem {
+    width: 68px;
+    height: 68px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 1px;
+    color: #fff;
+    flex-shrink: 0;
+    box-shadow: 0 0 40px rgba(0,229,255,0.25), inset 0 1px 0 rgba(255,255,255,0.2);
+    position: relative;
+    overflow: hidden;
+  }
+  .logo-emblem::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+    border-radius: inherit;
+  }
+
+  .logo-text-group { display: flex; flex-direction: column; }
+  .logo-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(28px, 5vw, 44px);
+    letter-spacing: 4px;
+    line-height: 1;
+    color: #fff;
+  }
+  .logo-sub {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(10px, 1.8vw, 13px);
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-top: 4px;
+  }
+
+  .tagline-block {
+    animation: fadeDown 0.8s 0.2s ease both;
+    text-align: right;
+  }
+  .tagline-label {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(11px, 2vw, 13px);
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .tagline-main {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(14px, 2.5vw, 18px);
+    font-weight: 700;
+    color: var(--text);
+  }
+  .tagline-main span { color: var(--accent); }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), transparent);
+    margin: 32px 0;
+    opacity: 0.4;
+    animation: fadeIn 1s 0.4s ease both;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    text-align: center;
+    padding: 60px 0 70px;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,229,255,0.08);
+    border: 1px solid rgba(0,229,255,0.2);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 28px;
+  }
+  .hero-eyebrow::before { content: '◆'; font-size: 8px; }
+
+  .hero-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 10vw, 96px);
+    letter-spacing: 4px;
+    line-height: 0.95;
+    color: #fff;
+    margin-bottom: 20px;
+  }
+  .hero-headline .accent-word { color: var(--accent); }
+  .hero-headline .gold-word { color: var(--gold); }
+
+  .hero-desc {
+    max-width: 560px;
+    margin: 0 auto 36px;
+    font-size: clamp(14px, 2.5vw, 16px);
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  .hero-cta-group {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 30px rgba(0,229,255,0.2);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 50px rgba(0,229,255,0.4); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 13px 32px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ─── SERVICES GRID ─── */
+  .services-section {
+    padding: 20px 0 80px;
+    animation: fadeUp 1s 0.5s ease both;
+  }
+
+  .section-label {
+    text-align: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 48px;
+  }
+  .section-label span { color: var(--accent); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  @media (max-width: 660px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .tagline-block { text-align: left; }
+  }
+
+  .service-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--card-accent, linear-gradient(90deg, var(--accent2), var(--accent)));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .service-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.14); }
+  .service-card:hover::before { opacity: 1; }
+
+  .card-web { --card-accent: linear-gradient(90deg, #00e5ff, #00b4d8); }
+  .card-ai  { --card-accent: linear-gradient(90deg, #7c6dfa, #c77dff); }
+
+  .card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 20px;
+  }
+  .card-web .card-icon { background: rgba(0,229,255,0.1); }
+  .card-ai  .card-icon { background: rgba(124,109,250,0.12); }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 24px;
+    letter-spacing: -0.3px;
+  }
+
+  .service-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .service-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .service-bullet {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+    margin-top: 7px;
+  }
+  .card-ai .service-bullet { background: var(--accent2); }
+  .card-brand .service-bullet { background: var(--gold); }
+
+  .service-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+  .service-desc {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* Brand card spans full width */
+  .card-brand {
+    --card-accent: linear-gradient(90deg, #f5c842, #ff9a00);
+    grid-column: 1 / -1;
+  }
+  .card-brand .card-icon { background: rgba(245,200,66,0.1); }
+
+  .brand-services-inner {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-top: 0;
+  }
+
+  /* ─── STATS STRIP ─── */
+  .stats-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin: 0 0 80px;
+    animation: fadeUp 1s 0.7s ease both;
+  }
+  .stat-cell {
+    background: var(--surface);
+    padding: 28px 24px;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 44px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  @media (max-width: 480px) {
+    .stats-strip { grid-template-columns: 1fr; }
+    .card-brand { grid-column: 1; }
+  }
+
+  /* ─── CTA FOOTER ─── */
+  .cta-section {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 64px 48px;
+    text-align: center;
+    margin-bottom: 60px;
+    overflow: hidden;
+    animation: fadeUp 1s 0.9s ease both;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(0,229,255,0.06) 0%, transparent 70%);
+  }
+
+  .cta-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .cta-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 7vw, 64px);
+    letter-spacing: 2px;
+    color: #fff;
+    line-height: 1.05;
+    margin-bottom: 16px;
+  }
+  .cta-sub {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--muted);
+    margin-bottom: 40px;
+  }
+
+  .contact-cards {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 36px;
+  }
+  .contact-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.2s;
+    min-width: 200px;
+  }
+  .contact-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .contact-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: rgba(0,229,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .contact-info { text-align: left; }
+  .contact-type { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .contact-val { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; color: var(--text); margin-top: 2px; }
+
+  /* ─── FOOTER BAR ─── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    animation: fadeIn 1s 1.1s ease both;
+  }
+  .footer-copy {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+  }
+  .footer-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 3px;
+    color: var(--accent);
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<div class="wrapper">
+
+  <!-- ─── HEADER ─── -->
+  <header>
+    <div class="header-inner">
+      <div class="logo-block">
+        <div class="logo-emblem">BMG</div>
+        <div class="logo-text-group">
+          <span class="logo-name">BMG</span>
+          <span class="logo-sub">Integrated Services</span>
+        </div>
+      </div>
+      <div class="tagline-block">
+        <div class="tagline-label">We Deliver</div>
+        <div class="tagline-main">Digital & Professional <span>Solutions</span></div>
+      </div>
+    </div>
+    <div class="divider"></div>
+  </header>
+
+  <!-- ─── HERO ─── -->
+  <section class="hero">
+    <div class="hero-eyebrow">Full-Service Digital Agency</div>
+    <h1 class="hero-headline">
+      Build.<br>
+      <span class="accent-word">Brand.</span><br>
+      <span class="gold-word">Scale.</span>
+    </h1>
+    <p class="hero-desc">
+      From stunning websites to AI-powered strategies — BMG transforms your ideas into powerful digital experiences that command attention and drive results.
+    </p>
+    <div class="hero-cta-group">
+      <a href="#contact" class="btn-primary">Let's Collaborate</a>
+      <a href="#services" class="btn-ghost">Explore Services</a>
+    </div>
+  </section>
+
+  <!-- ─── STATS ─── -->
+  <div class="stats-strip">
+    <div class="stat-cell">
+      <div class="stat-num">8+</div>
+      <div class="stat-label">Core Services</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Custom Built</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num">AI</div>
+      <div class="stat-label">Powered Strategy</div>
+    </div>
+  </div>
+
+  <!-- ─── SERVICES ─── -->
+  <section class="services-section" id="services">
+    <p class="section-label">What We <span>Offer</span></p>
+
+    <div class="services-grid">
+
+      <!-- WEB & APPS -->
+      <div class="service-card card-web">
+        <div class="card-icon">🌐</div>
+        <div class="card-title">Web & Applications</div>
+        <ul class="service-list">
+          <li class="service-item">
+            <div class="service-bullet"></div>
+            <div>
+              <div class="service-name">Custom Websites & Portfolios</div>
+              <div class="service-desc">Beautiful, responsive sites tailored to showcase your work or business with lasting impact.</div>
+            </div>
+          </li>
+          <li class="service-item">
+            <div class="service-bullet"></div>
+            <div>
+              <div class="service-name">Dynamic Web Applications</div>
+              <div class="service-desc">Robust, interactive web apps built for performance, scale, and real-world demands.</div>
+            </div>
+          </li>
+          <li class="service-item">
+            <div class="service-bullet"></div>
+            <div>
+              <div class="service-name">Portfolio Websites</div>
+              <div class="service-desc">Curated digital spaces designed to make your work speak — and convert.</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- AI & CAREER -->
+      <div class="service-card card-ai">
+        <div class="card-icon">🤖</div>
+        <div class="card-title">AI Solutions & Career Growth</div>
+        <ul class="service-list">
+          <li class="service-item">
+            <div class="service-bullet"></div>
+            <div>
+              <div class="service-name">Prompt Engineering & AI Consulting</div>
+              <div class="service-desc">Leveraging cutting-edge AI tools to optimize your workflows and unlock efficiency.</div>
+            </div>
+          </li>
+          <li class="service-item">
+            <div class="service-bullet"></div>
+            <div>
+              <div class="service-name">Expert AI Speaker</div>
+              <div class="service-desc">Engaging insights and hands-on training on the future of technology and automation.</div>
+            </div>
+          </li>
+          <li class="service-item">
+            <div class="service-bullet"></div>
+            <div>
+              <div class="service-name">Professional Resume Crafting</div>
+              <div class="service-desc">High-impact, ATS-optimized resumes designed to land the opportunities you deserve.</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- BRAND — full width -->
+      <div class="service-card card-brand">
+        <div class="card-icon">🚀</div>
+        <div class="card-title">Brand Building & Digital Strategy</div>
+        <div class="brand-services-inner">
+          <ul class="service-list">
+            <li class="service-item">
+              <div class="service-bullet"></div>
+              <div>
+                <div class="service-name">Brand Identity Development</div>
+                <div class="service-desc">Strategic identity systems that make your business unforgettable and trusted.</div>
+              </div>
+            </li>
+            <li class="service-item">
+              <div class="service-bullet"></div>
+              <div>
+                <div class="service-name">Social Media Management</div>
+                <div class="service-desc">Engaging content pipelines and community strategies to grow and retain your audience.</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── CTA ─── -->
+  <section class="cta-section" id="contact">
+    <div class="cta-label">Ready to Begin?</div>
+    <h2 class="cta-headline">Let's Scale<br>Your Ideas</h2>
+    <p class="cta-sub">One conversation is all it takes. Reach out and let's build something extraordinary.</p>
+
+    <div class="contact-cards">
+      <a href="tel:+2348169703353" class="contact-card">
+        <div class="contact-icon">📞</div>
+        <div class="contact-info">
+          <div class="contact-type">Phone</div>
+          <div class="contact-val">+234 816 970 3353</div>
+        </div>
+      </a>
+      <a href="mailto:amosnwokwu62@gmail.com" class="contact-card">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-info">
+          <div class="contact-type">Email</div>
+          <div class="contact-val">amosnwokwu62@gmail.com</div>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/in/nwokwu-amos-80b3b6315" target="_blank" class="contact-card">
+        <div class="contact-icon">🔗</div>
+        <div class="contact-info">
+          <div class="contact-type">LinkedIn / Portfolio</div>
+          <div class="contact-val">Nwokwu Amos</div>
+        </div>
+      </a>
+    </div>
+
+    <a href="mailto:amosnwokwu62@gmail.com" class="btn-primary">Get in Touch →</a>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <span class="footer-copy">© 2025 BMG Integrated Services. All rights reserved.</span>
+    <span class="footer-brand">BMG</span>
+  </footer>
+
+</div>
+</body>
+</html>
